@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Store</title>
+</head>
+<body>
+    <h1>Product List</h1>
+    <ul>
+        {% for product in products %}
+            <li>
+                <strong>{{ product.name }}</strong> - ₹{{ product.price }}<br>
+                {{ product.description }}<br>
+                {% if product.available %}
+                    ✅ In Stock
+                {% else %}
+                    ❌ Out of Stock
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
